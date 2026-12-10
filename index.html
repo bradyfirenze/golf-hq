@@ -71,7 +71,7 @@ const decCard=x=>`<button class="card" data-o="${x.id}"><div class="row" style="
 const taskCard=x=>{const late=x.due&&x.due<today()&&x.status!=='Done';return `<button class="card" data-o="${x.id}"><div class="t" ${x.status==='Done'?'style="text-decoration:line-through;opacity:.55"':''}>${E(x.text)}</div><div class="row">${tag(x.owner,D.people.includes(x.owner)?pc(x.owner):'')}${x.due?tag((late?'Late: ':'')+fd(x.due),late?'late':''):''}${tag(x.status,x.status==='Done'?'ag':x.status==='To do'?'':'op')}${cc(x)}</div></button>`};
 const P=[['courses','⛳','Courses','Where to play, and what it costs'],['test','🧪','Test event plan','How the day runs'],['sponsors','🤝','Sponsors and charities','Who to ask'],['poster','🎨','Names and posters','The first looks']];
 const invite=()=>LS.get('hqi')?`<h2>Send the link</h2><div class="card"><div class="row" style="margin:0"><button class="btn" data-copy="them">Copy ${E(ot())}'s link</button><button class="btn g" data-copy="me">Copy my phone link</button></div><p class="sub">Each link is personal: it signs that person in.</p></div>`:'',
- joined=()=>D.items.some(x=>x.by===ot()&&!x.via||x.editedBy===ot()||x.votes?.[ot()]);
+ joined=()=>D.items.some(x=>!x.gone&&(x.by===ot()&&!x.via||x.editedBy===ot()||x.votes?.[ot()]));
 const V={
 home(){const nd=needD(),ni=needI(),na=needA(),dn=L('task').filter(t=>t.owner===me()&&t.due&&t.status!=='Done').sort((a,b)=>a.due<b.due?-1:1)[0],home=it('home');
  const rec=D.items.filter(x=>!x.gone&&(x.type==='comment'?it(x.on)&&!it(x.on).gone:x.type!=='home')&&D.people.includes(x.editedBy||x.by)&&!(x.via&&!x.edited)).sort((a,b)=>(b.edited||b.at)>(a.edited||a.at)?1:-1).slice(0,5);
