@@ -100,7 +100,7 @@ function ics(x){const A=x.time?null:x.when.replace(/-/g,''),la=(d,t)=>{const g=n
 function gcal(x){const f=d=>ymd(d).replace(/-/g,'')+(x.time?'T'+String(d.getHours()).padStart(2,'0')+String(d.getMinutes()).padStart(2,'0')+'00':''),a=new Date(x.when+'T'+(x.time||'12:00')),b=new Date(+a+(x.time?36e5:864e5));
  return 'https://calendar.google.com/calendar/render?'+new URLSearchParams({action:'TEMPLATE',text:x.text,dates:f(a)+'/'+f(b),ctz:'America/Los_Angeles',details:(x.note?x.note+'\n':'')+'Who: '+(x.who||'Nobody yet')})}
 function move(id,dir,then){const o=openS(),i=o.findIndex(x=>x.id===id),j=i+dir;if(i<0||j<0||j>=o.length)return;const r=k=>rk(o[k]),f=dir<0?(j>0?r(j-1):r(j)-20):(j<o.length-1?r(j+1):r(j)+20);send({op:'edit',id,fields:{rank:(r(j)+f)/2}},then)}
-const P=[['courses','⛳','Courses','Where to play, and what it costs'],['test','🧪','Test event plan','How the day runs'],['sponsors','🤝','Sponsors and charities','Who to ask'],['poster','🎨','Names and posters','The first looks']];
+const P=[['courses','⛳','Courses','Where to play, and what it costs'],['test','🧪','Test event plan','How the day runs'],['sponsors','🤝','Sponsors and charities','Who to ask'],['poster','🎨','Names and posters','The first looks'],['research','🔎','Research','Denver call, content, rules, ideas']];
 const invite=()=>LS.get('hqi')?`<h2>Send the link</h2><div class="card"><div class="row" style="margin:0"><button class="btn" data-copy="them">Copy ${E(ot())}'s link</button><button class="btn g" data-copy="me">Copy my phone link</button></div><p class="sub">Each link is personal: it signs that person in.</p></div>`:'',
  joined=()=>D.items.some(x=>!x.gone&&(x.by===ot()&&!x.via||x.editedBy===ot()||x.votes?.[ot()]));
 const V={
